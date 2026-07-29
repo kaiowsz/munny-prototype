@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munny</title>
+    <link rel="stylesheet" href="Munny.css">
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="phone-header">
+        <div class="logo-title">
+            Munny
+        </div>
+        <img src="logo.png" style="width: 50px;">
+    </div>
+
+    <div class="app-content">
+        <div class="tab-page active" id="page-painel">
+            <div class="gamification-card">
+                <div class="level-info">
+                    <span>Nível 5 (Mestre Financeiro)</span>
+                    <span style="color: var(--accent-green);">450 / 600 XP</span>
+                </div>
+                <div class="xp-bar-bg">
+                    <div class="xp-bar-fill" style="width: 75%;"></div>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-dim);">
+                    +50 XP a cada lançamento financeiro realizado.
+                </p>
+            </div>
+            <div class="card">
+                <div style="text-align: center;">
+                    <span style="font-size: 0.8rem; color: var(--text-dim);">Saldo Atual</span>
+                    <div class="balance-value">R$ 1.875,00</div>
+                </div>
+                <div class="inputs-outputs">
+                    <div class="io-box">
+                        <span>Entradas</span>
+                        <span class="io-val val-in">R$ 2.300,00</span>
+                    </div>
+                    <div class="io-box">
+                        <span>Saídas</span>
+                        <span class="io-val val-out">R$ 425,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Novo Registro Rápido</div>
+                <div class="form-group">
+                    <div class="mock-input">Nome (ex: Supermercado, Salário...)</div>
+                    <div class="form-row">
+                        <div class="mock-input" style="flex: 2;">R$ 0,00</div>
+                        <div class="mock-input" style="flex: 1.5;">Saída ▾</div>
+                    </div>
+                    <div class="btn-mock">Salvar</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>Insights de IA</span>
+                    <span style="color: var(--accent-teal); font-size: 0.7rem;">Plano Corp</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-dim);">
+                    Os lucros da sua empresa subiram 15% este mês. Excelente!
+                </p>
+            </div>
+        </div>
+
+        <div class="tab-page" id="page-metas">
+            <div class="card">
+                <div class="card-title">Minhas Metas Financeiras</div>
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 15px;">
+                    Conclua metas para acumular pontos de experiência (XP) e evoluir de nível.
+                </p>
+
+                <div class="goal-item">
+                    <div class="goal-header">
+                        <span>Viagem de Fim de Ano</span>
+                        <span style="color: var(--accent-green);">R$ 1.200 / R$ 2.000</span>
+                    </div>
+                    <div class="goal-progress-bg">
+                        <div style="background: var(--accent-teal); height: 100%; width: 60%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-dim);">
+                        <span>Progresso: 60%</span>
+                        <span>Recompensa: +300 XP</span>
+                    </div>
+                </div>
+
+                <div class="goal-item">
+                    <div class="goal-header">
+                        <span>Reserva de Emergência</span>
+                        <span style="color: var(--accent-green);">R$ 800 / R$ 1.000</span>
+                    </div>
+                    <div class="goal-progress-bg">
+                        <div style="background: var(--accent-green); height: 100%; width: 80%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-dim);">
+                        <span>Progresso: 80%</span>
+                        <span>Recompensa: +200 XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Criar Nova Meta</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div class="mock-input">Ex: Comprar Notebook</div>
+                    <div class="mock-input">Valor Objetivo (R$)</div>
+                    <div class="btn-mock" style="margin-top: 5px;">Criar Meta (+50 XP)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-page" id="page-recompensas">
+            <div class="gamification-card">
+                <div class="level-info">
+                    <span>Pontos de Recompensa</span>
+                    <span style="color: var(--accent-green); font-size: 1.1rem; font-weight: bold;">150 Pts</span>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-dim); text-align: justify;">
+                    Pontos ganhos por evolução de Nível (XP)! Troque por benefícios em parceiros.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Marketplace de Parceiros</div>
+
+                <div class="reward-card-item">
+                    <div>
+                        <span class="reward-tag">ALIMENTAÇÃO</span>
+                        <div style="font-size: 0.85rem; font-weight: bold;">Cupom R$ 15 iFood</div>
+                        <div style="font-size: 0.7rem; color: var(--text-dim);">Custo: 100 Pts</div>
+                    </div>
+                    <div class="btn-claim-mock">Resgatar</div>
+                </div>
+
+                <div class="reward-card-item">
+                    <div>
+                        <span class="reward-tag">TRANSPORTE</span>
+                        <div style="font-size: 0.85rem; font-weight: bold;">Voucher 20% Uber</div>
+                        <div style="font-size: 0.7rem; color: var(--text-dim);">Custo: 200 Pts</div>
+                    </div>
+                    <div class="btn-claim-mock" style="opacity: 0.4;">Resgatar</div>
+                </div>
+
+                <div class="reward-card-item">
+                    <div>
+                        <span class="reward-tag" style="background: rgba(0, 230, 118, 0.2); color: var(--accent-green);">VAREJO</span>
+                        <div style="font-size: 0.85rem; font-weight: bold;">Desconto R$ 30 Amazon</div>
+                        <div style="font-size: 0.7rem; color: var(--text-dim);">Custo: 300 Pts</div>
+                    </div>
+                    <div class="btn-claim-mock" style="opacity: 0.4;">Resgatar</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-page" id="page-perfil">
+            <!-- Header Perfil -->
+            <div class="card">
+                <div class="profile-header-box">
+                    <div class="avatar">MU</div>
+                    <div>
+                        <span style="font-size: 1rem; font-weight: bold; display: block;">Usuário Munny</span>
+                        <span style="font-size: 0.75rem; color: var(--text-dim); display: block;">usuario@gmail.com</span>
+                        <span style="font-size: 0.7rem; color: var(--accent-green); font-weight: bold; margin-top: 2px; display: block;">Plano Premium (PF)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Configurações da Conta</div>
+
+                <div class="profile-menu-item">
+                    <span>Chaves PIX Conectadas</span>
+                    <span style="color: var(--text-dim);">1 Ativa ›</span>
+                </div>
+
+                <div class="profile-menu-item">
+                    <span>Cartões e Bancos</span>
+                    <span style="color: var(--text-dim);">2 Vinculados ›</span>
+                </div>
+
+                <div class="profile-menu-item">
+                    <span>Notificações e Lembretes</span>
+                    <span style="color: var(--text-dim);">Ativados ›</span>
+                </div>
+
+                <div class="profile-menu-item">
+                    <span>Segurança e Privacidade</span>
+                    <span style="color: var(--text-dim);">Biometria ON ›</span>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid rgba(0, 176, 255, 0.3); background: linear-gradient(135deg, #0d1e2b 0%, #15222e 100%);">
+                <div class="card-title">
+                    <span>Conta Pessoa Jurídica</span>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 12px; text-align: justify;">
+                    Migre para a conta PJ e habilite relatórios de conciliação bancária e fluxo de caixa preditivo por IA.
+                </p>
+                <div class="btn-mock" style="background: var(--accent-teal); color: #000;">
+                    Faça parte do Plano Corporativo.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="navbar">
+        <div class="nav-item active" onclick="switchTab('painel', this)">Painel</div>
+        <div class="nav-item" onclick="switchTab('metas', this)">Metas</div>
+        <div class="nav-item" onclick="switchTab('recompensas', this)">Recompensas</div>
+        <div class="nav-item" onclick="switchTab('perfil', this)">Perfil</div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabName, el) {
+        document.querySelectorAll('.tab-page').forEach(page => page.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        document.getElementById(`page-${tabName}`).classList.add('active');
+        el.classList.add('active');
+    }
+</script>
+</body>
+</html>
