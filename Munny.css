@@ -72,8 +72,15 @@ body {
 
 .status-icons {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     align-items: center;
+}
+
+.status-icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.2;
+    color: var(--text-secondary);
 }
 
 /* App Header */
@@ -306,6 +313,29 @@ body {
 }
 .io-val.val-in { color: var(--green-income); }
 .io-val.val-out { color: var(--red-expense); }
+
+.cashflow-bar-container {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    gap: 2px;
+}
+
+.cashflow-bar-income {
+    background: var(--green-income);
+    border-radius: 3px 0 0 3px;
+    box-shadow: 0 0 8px var(--accent-green-glow);
+    transition: width 0.5s ease;
+}
+
+.cashflow-bar-expense {
+    background: var(--red-expense);
+    border-radius: 0 3px 3px 0;
+    transition: width 0.5s ease;
+}
 
 /* Quick Transaction Form */
 .quick-form {
@@ -656,12 +686,20 @@ body {
 }
 
 .nav-item .nav-icon {
-    font-size: 1.1rem;
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+    stroke: var(--text-muted);
+    transition: stroke 0.2s ease, transform 0.2s ease;
 }
 
 .nav-item.active {
     color: var(--accent-green);
     transform: translateY(-2px);
+}
+
+.nav-item.active .nav-icon {
+    stroke: var(--accent-green);
 }
 
 /* Floating XP Popup Animation */
@@ -741,6 +779,40 @@ body {
     overflow-y: auto;
     text-align: center;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-icon-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: rgba(0, 230, 118, 0.12);
+    color: var(--accent-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    box-shadow: 0 6px 16px var(--accent-green-glow);
+}
+
+.modal-icon-badge svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.2;
+}
+
+.modal-icon-badge.reward {
+    background: rgba(0, 176, 255, 0.12);
+    color: var(--accent-teal);
+    border-color: rgba(0, 176, 255, 0.25);
+    box-shadow: 0 6px 16px rgba(0, 176, 255, 0.2);
+}
+
+.modal-icon-badge.levelup {
+    background: rgba(255, 215, 0, 0.15);
+    color: #FFD700;
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.25);
 }
 
 .modal-title {

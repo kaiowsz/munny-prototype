@@ -7,6 +7,8 @@
     <title>Munny - Finanças Gamificadas</title>
     <link rel="stylesheet" href="Munny.css">
     <link rel="icon" type="image/png" href="logo.png">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
@@ -15,9 +17,9 @@
         <div class="phone-status-bar">
             <span id="status-time">10:15</span>
             <div class="status-icons">
-                <span>📶</span>
-                <span>📡</span>
-                <span>🔋</span>
+                <i data-lucide="signal" class="status-icon"></i>
+                <i data-lucide="wifi" class="status-icon"></i>
+                <i data-lucide="battery-charging" class="status-icon"></i>
             </div>
         </div>
 
@@ -62,6 +64,10 @@
                             <span class="io-val val-out" id="expenses-val">R$ 425,00</span>
                         </div>
                     </div>
+                    <div class="cashflow-bar-container" title="Proporção Entradas vs Saídas">
+                        <div class="cashflow-bar-income" id="cashflow-income-bar" style="width: 84%;"></div>
+                        <div class="cashflow-bar-expense" id="cashflow-expense-bar" style="width: 16%;"></div>
+                    </div>
                 </div>
 
                 <div class="card">
@@ -73,11 +79,11 @@
                         <input type="text" id="tx-name" class="input-styled"
                             placeholder="Descrição (ex: Mercado, Cliente X...)" required>
                         <div class="form-row">
-                            <input type="number" id="tx-amount" class="input-styled" placeholder="Valor (R$)"
-                                step="0.01" required>
+                            <input type="text" id="tx-amount" class="input-styled" placeholder="Valor (R$ 0,00)"
+                                inputmode="numeric" required oninput="formatCurrencyInput(this)">
                             <select id="tx-type" class="select-styled">
-                                <option value="out">Saída ↗</option>
-                                <option value="in">Entrada ↙</option>
+                                <option value="out">Saída (↑)</option>
+                                <option value="in">Entrada (↓)</option>
                             </select>
                         </div>
                         <button type="submit" class="btn-primary">Salvar Lançamento</button>
@@ -96,7 +102,10 @@
 
                 <div class="card ai-card">
                     <div class="card-title-bar">
-                        <span class="card-title">Munny AI Assistant</span>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <i data-lucide="sparkles" style="width: 16px; height: 16px; color: var(--accent-teal);"></i>
+                            <span class="card-title">Munny AI Assistant</span>
+                        </div>
                         <span class="ai-badge" id="ai-insight-mode">INSIGHTS DE IA</span>
                     </div>
                     <p class="ai-text" id="ai-insight-text">
@@ -127,8 +136,8 @@
                     <form class="quick-form" onsubmit="createGoal(event)">
                         <input type="text" id="new-goal-title" class="input-styled"
                             placeholder="Nome da meta (ex: Compra de Equipamento)" required>
-                        <input type="number" id="new-goal-target" class="input-styled" placeholder="Valor Objetivo (R$)"
-                            step="1" required>
+                        <input type="text" id="new-goal-target" class="input-styled" placeholder="Valor Objetivo (R$ 0,00)"
+                            inputmode="numeric" required oninput="formatCurrencyInput(this)">
                         <button type="submit" class="btn-primary">Criar Meta (+50 XP)</button>
                     </form>
                 </div>
@@ -212,24 +221,24 @@
 
         <div class="navbar">
             <div class="nav-item active" onclick="switchTab('painel', this)">
-                <span class="nav-icon">📊</span>
+                <i data-lucide="layout-dashboard" class="nav-icon"></i>
                 <span>Painel</span>
             </div>
             <div class="nav-item" onclick="switchTab('metas', this)">
-                <span class="nav-icon">🎯</span>
+                <i data-lucide="target" class="nav-icon"></i>
                 <span>Metas</span>
             </div>
             <div class="nav-item" onclick="switchTab('recompensas', this)">
-                <span class="nav-icon">🎁</span>
+                <i data-lucide="gift" class="nav-icon"></i>
                 <span>Recompensas</span>
             </div>
             <div class="nav-item" onclick="switchTab('perfil', this)">
-                <span class="nav-icon">👤</span>
+                <i data-lucide="user" class="nav-icon"></i>
                 <span>Perfil</span>
+            </div>
         </div>
-    </div>
 
-    <!-- Modal: Planos de Uso (Quadro 2 & Quadro 6) -->
+    <!-- Modal: Planos de Uso -->
     <div class="modal-overlay" id="plans-modal">
         <div class="plans-modal-box">
             <div class="plans-modal-header">
@@ -237,7 +246,7 @@
                 <p class="plans-modal-desc">Escolha a melhor opção para seu perfil financeiro ou empresa.</p>
             </div>
 
-            <!-- Billing Cycle Toggle (Mensal / Anual) -->
+            <!-- Billing Cycle Toggle -->
             <div class="billing-toggle-wrapper">
                 <div class="billing-toggle-box">
                     <button class="btn-cycle active" id="btn-cycle-mensal" onclick="setBillingCycle('mensal')">Mensal</button>
@@ -247,7 +256,7 @@
                 </div>
             </div>
 
-            <!-- Grid de 3 Planos (Renderizado dinamicamente via app.js) -->
+            <!-- Grid de 3 Planos -->
             <div class="plans-grid" id="plans-grid-container">
                 <!-- Loaded dynamically from app.js -->
             </div>
@@ -260,13 +269,13 @@
 
     <div class="modal-overlay" id="deposit-modal">
         <div class="modal-box">
-            <div style="font-size: 2.5rem; margin-bottom: 8px;">💰</div>
+            <div class="modal-icon-badge"><i data-lucide="piggy-bank"></i></div>
             <div class="modal-title">Guardar na Meta</div>
             <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent-green); margin-bottom: 12px;" id="deposit-modal-goal-title">Viagem de Fim de Ano</p>
 
             <form onsubmit="confirmDeposit(event)">
                 <input type="hidden" id="deposit-goal-id">
-                <input type="number" id="deposit-amount" class="input-styled" placeholder="Valor a guardar (R$)" step="0.01" required style="margin-bottom: 14px; text-align: center; font-size: 1.1rem; font-weight: 700;">
+                <input type="text" id="deposit-amount" class="input-styled" placeholder="Valor a guardar (R$ 0,00)" inputmode="numeric" required style="margin-bottom: 14px; text-align: center; font-size: 1.1rem; font-weight: 700;" oninput="formatCurrencyInput(this)">
                 <button type="submit" class="btn-primary" style="width: 100%;">Confirmar e Guardar (+30 XP)</button>
             </form>
             <button class="btn-secondary" onclick="closeModal('deposit-modal')" style="width: 100%; margin-top: 10px;">Cancelar</button>
@@ -275,7 +284,7 @@
 
     <div class="modal-overlay" id="reward-modal">
         <div class="modal-box">
-            <div style="font-size: 2.5rem; margin-bottom: 8px;">🎉</div>
+            <div class="modal-icon-badge reward"><i data-lucide="award"></i></div>
             <div class="modal-title">Recompensa Resgatada!</div>
             <p style="font-size: 0.8rem; color: var(--text-secondary);" id="reward-modal-title">Cupom R$ 15 iFood</p>
             <div class="coupon-code-box" id="reward-modal-code">MUNNY-IFOOD15</div>
@@ -287,7 +296,7 @@
 
     <div class="modal-overlay" id="levelup-modal">
         <div class="modal-box">
-            <div style="font-size: 3rem; margin-bottom: 8px;">⚡</div>
+            <div class="modal-icon-badge levelup"><i data-lucide="zap"></i></div>
             <div class="modal-title" style="color: var(--accent-green);">VOCÊ SUBIU DE NÍVEL!</div>
             <p style="font-size: 0.9rem; font-weight: 700; margin: 8px 0;">Nível <span id="new-level-num">6</span>
                 Alcançado!</p>

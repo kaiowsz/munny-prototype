@@ -41,8 +41,8 @@ const appState = {
         }
     },
     goals: [
-        { id: 1, title: 'Viagem de Fim de Ano', current: 1200, target: 2000, xpReward: 300, icon: '✈️' },
-        { id: 2, title: 'Reserva de Emergência', current: 800, target: 1000, xpReward: 200, icon: '🛡️' }
+        { id: 1, title: 'Viagem de Fim de Ano', current: 1200, target: 2000, xpReward: 300, icon: 'plane' },
+        { id: 2, title: 'Reserva de Emergência', current: 800, target: 1000, xpReward: 200, icon: 'shield-check' }
     ],
     rewards: [
         { id: 1, tag: 'ALIMENTAÇÃO', tagClass: 'tag-food', title: 'Cupom R$ 15 iFood', cost: 100, claimed: false, code: 'MUNNY-IFOOD15' },
@@ -52,7 +52,7 @@ const appState = {
     plans: [
         {
             id: 'basico',
-            icon: '🌱',
+            icon: 'sprout',
             name: 'Plano Básico',
             subtitle: 'Para quem busca simplicidade e controle inicial',
             badge: 'Gratuito',
@@ -76,7 +76,7 @@ const appState = {
         },
         {
             id: 'premium',
-            icon: '⚡',
+            icon: 'zap',
             name: 'Plano Premium',
             subtitle: 'Assinatura PF com Gamificação e Cupons',
             badge: 'Mais Popular 🔥',
@@ -100,7 +100,7 @@ const appState = {
         },
         {
             id: 'corporativo',
-            icon: '🏢',
+            icon: 'building-2',
             name: 'Plano Corporativo',
             subtitle: 'Assinatura MEI / PJ com IA e Open Finance',
             badge: 'Completo (IA)',
@@ -147,6 +147,13 @@ function renderApp() {
     renderGoals();
     renderRewards();
     renderProfile();
+    initIcons();
+}
+
+function initIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+    }
 }
 
 function switchTab(tabName, el) {
@@ -156,6 +163,7 @@ function switchTab(tabName, el) {
     const targetPage = document.getElementById(`page-${tabName}`);
     if (targetPage) targetPage.classList.add('active');
     if (el) el.classList.add('active');
+    initIcons();
 }
 
 function toggleMode(mode) {
@@ -177,6 +185,24 @@ function toggleMode(mode) {
 
 function formatCurrency(val) {
     return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+}
+
+function formatCurrencyInput(input) {
+    let value = input.value.replace(/\D/g, '');
+    if (!value) {
+        input.value = '';
+        return;
+    }
+    const numericValue = (parseInt(value, 10) / 100).toFixed(2);
+    const parts = numericValue.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    input.value = `R$ ${parts.join(',')}`;
+}
+
+function parseCurrencyValue(str) {
+    if (!str) return 0;
+    const clean = str.replace(/[^\d,-]/g, '').replace(',', '.');
+    return parseFloat(clean) || 0;
 }
 
 function renderGamificationCard() {
@@ -203,6 +229,17 @@ function renderBalanceCard() {
     if (balanceElem) balanceElem.textContent = formatCurrency(currentFin.balance);
     if (incomesElem) incomesElem.textContent = formatCurrency(currentFin.incomes);
     if (expensesElem) expensesElem.textContent = formatCurrency(currentFin.expenses);
+
+    // Dynamic cashflow bar percentage
+    const total = currentFin.incomes + currentFin.expenses;
+    const incomeBar = document.getElementById('cashflow-income-bar');
+    const expenseBar = document.getElementById('cashflow-expense-bar');
+    if (total > 0 && incomeBar && expenseBar) {
+        const incomePct = Math.round((currentFin.incomes / total) * 100);
+        const expensePct = 100 - incomePct;
+        incomeBar.style.width = `${incomePct}%`;
+        expenseBar.style.width = `${expensePct}%`;
+    }
 }
 
 function renderTransactionsList() {
@@ -218,7 +255,7 @@ function renderTransactionsList() {
     container.innerHTML = list.slice(0, 3).map(tx => `
         <div class="transaction-item">
             <div class="tx-icon ${tx.type}">
-                ${tx.type === 'in' ? '↙' : '↗'}
+                <i data-lucide="${tx.type === 'in' ? 'arrow-down-left' : 'arrow-up-right'}"></i>
             </div>
             <div class="tx-details">
                 <span class="tx-title">${escapeHtml(tx.title)}</span>
@@ -229,6 +266,7 @@ function renderTransactionsList() {
             </span>
         </div>
     `).join('');
+    initIcons();
 }
 
 function renderAIInsight() {
@@ -246,7 +284,7 @@ function addTransaction(event) {
     const typeSelect = document.getElementById('tx-type');
 
     const name = nameInput.value.trim() || 'Lançamento Rápido';
-    const amount = parseFloat(amountInput.value) || 0;
+    const amount = parseCurrencyValue(amountInput.value);
     const type = typeSelect.value; // 'in' or 'out'
 
     if (amount <= 0) {
@@ -331,7 +369,10 @@ function renderGoals() {
         return `
             <div class="goal-item">
                 <div class="goal-header">
-                    <span>${goal.icon} ${escapeHtml(goal.title)}</span>
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="${goal.icon}" style="width: 18px; height: 18px; color: var(--accent-green);"></i>
+                        ${escapeHtml(goal.title)}
+                    </span>
                     <span class="goal-amount">${formatCurrency(goal.current)} / ${formatCurrency(goal.target)}</span>
                 </div>
                 <div class="goal-progress-bg">
@@ -345,6 +386,7 @@ function renderGoals() {
             </div>
         `;
     }).join('');
+    initIcons();
 }
 
 function depositToGoal(goalId) {
@@ -361,12 +403,13 @@ function depositToGoal(goalId) {
 
     const modal = document.getElementById('deposit-modal');
     if (modal) modal.classList.add('active');
+    initIcons();
 }
 
 function confirmDeposit(event) {
     event.preventDefault();
     const goalId = parseInt(document.getElementById('deposit-goal-id').value);
-    const amount = parseFloat(document.getElementById('deposit-amount').value) || 0;
+    const amount = parseCurrencyValue(document.getElementById('deposit-amount').value);
 
     const goal = appState.goals.find(g => g.id === goalId);
     if (!goal || amount <= 0) {
@@ -399,7 +442,7 @@ function createGoal(event) {
     const targetInput = document.getElementById('new-goal-target');
 
     const title = titleInput.value.trim() || 'Nova Meta';
-    const target = parseFloat(targetInput.value) || 500;
+    const target = parseCurrencyValue(targetInput.value) || 500;
 
     appState.goals.push({
         id: Date.now(),
@@ -407,7 +450,7 @@ function createGoal(event) {
         current: 0,
         target: target,
         xpReward: 150,
-        icon: '🎯'
+        icon: 'target'
     });
 
     titleInput.value = '';
@@ -462,6 +505,7 @@ function showCouponModal(reward) {
     document.getElementById('reward-modal-title').textContent = reward.title;
     document.getElementById('reward-modal-code').textContent = reward.code;
     modal.classList.add('active');
+    initIcons();
 }
 
 function closeModal(modalId) {
@@ -474,6 +518,7 @@ function showLevelUpModal(newLevel) {
     if (!modal) return;
     document.getElementById('new-level-num').textContent = newLevel;
     modal.classList.add('active');
+    initIcons();
 }
 
 function renderProfile() {
@@ -487,11 +532,12 @@ function renderProfile() {
     if (planElem) planElem.textContent = `Plano ${user.currentPlan} (${appState.mode})`;
 }
 
-// CLAUDE-STYLE PLANS MODAL LOGIC (Quadro 2 & Quadro 6)
+// CLAUDE-STYLE PLANS MODAL LOGIC
 function showPlansModal() {
     renderPlansModal();
     const modal = document.getElementById('plans-modal');
     if (modal) modal.classList.add('active');
+    initIcons();
 }
 
 function setBillingCycle(cycle) {
@@ -518,7 +564,7 @@ function renderPlansModal() {
         return `
             <div class="plan-card ${plan.id === 'premium' ? 'featured' : ''}">
                 <div>
-                    <div class="plan-card-icon">${plan.icon}</div>
+                    <div class="plan-card-icon"><i data-lucide="${plan.icon}"></i></div>
                     <div class="plan-card-header">
                         <h3 class="plan-title">${plan.name}</h3>
                         <span class="plan-badge ${plan.badgeClass}">${plan.badge}</span>
@@ -550,6 +596,7 @@ function renderPlansModal() {
             </div>
         `;
     }).join('');
+    initIcons();
 }
 
 function selectPlan(planName) {
