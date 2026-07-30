@@ -1,231 +1,273 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Munny</title>
+    <title>Munny - Finanças Gamificadas</title>
     <link rel="stylesheet" href="Munny.css">
+    <link rel="icon" type="image/png" href="logo.png">
 </head>
+
 <body>
 
-<div class="phone-frame">
-    <div class="phone-header">
-        <div class="logo-title">
-            Munny
+    <div class="phone-frame">
+        <div class="phone-status-bar">
+            <span id="status-time">10:15</span>
+            <div class="status-icons">
+                <span>📶</span>
+                <span>📡</span>
+                <span>🔋</span>
+            </div>
         </div>
-        <img src="logo.png" style="width: 50px;">
+
+        <div class="phone-header">
+            <div class="brand-box">
+                <img src="logo.png" alt="SaldoUp Logo" class="brand-logo-img">
+                <span class="brand-title">Munny</span>
+            </div>
+
+            <div class="mode-toggle">
+                <button class="btn-mode active" id="btn-mode-pf" onclick="toggleMode('PF')">PF</button>
+                <button class="btn-mode" id="btn-mode-pj" onclick="toggleMode('PJ')">PJ / MEI</button>
+            </div>
+        </div>
+
+        <div class="app-content">
+
+            <div class="tab-page active" id="page-painel">
+                <div class="gamification-card">
+                    <div class="gamification-header">
+                        <span class="level-badge" id="level-display">Nível 5 (Mestre Financeiro)</span>
+                        <span class="xp-badge" id="xp-display">450 / 600 XP</span>
+                    </div>
+                    <div class="xp-bar-bg">
+                        <div class="xp-bar-fill" id="xp-fill" style="width: 75%;"></div>
+                    </div>
+                    <div class="streak-bar">
+                        <span>+50 XP por cada registro financeiro.</span>
+                    </div>
+                </div>
+
+                <div class="card balance-hero">
+                    <div class="balance-label">Saldo Atual</div>
+                    <div class="balance-amount" id="balance-val">R$ 1.875,00</div>
+                    <div class="io-grid">
+                        <div class="io-box">
+                            <span class="io-label">Entradas</span>
+                            <span class="io-val val-in" id="incomes-val">R$ 2.300,00</span>
+                        </div>
+                        <div class="io-box">
+                            <span class="io-label">Saídas</span>
+                            <span class="io-val val-out" id="expenses-val">R$ 425,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Novo Registro Rápido</span>
+                        <span style="font-size: 0.7rem; color: var(--accent-green);">+50 XP</span>
+                    </div>
+                    <form class="quick-form" onsubmit="addTransaction(event)">
+                        <input type="text" id="tx-name" class="input-styled"
+                            placeholder="Descrição (ex: Mercado, Cliente X...)" required>
+                        <div class="form-row">
+                            <input type="number" id="tx-amount" class="input-styled" placeholder="Valor (R$)"
+                                step="0.01" required>
+                            <select id="tx-type" class="select-styled">
+                                <option value="out">Saída ↗</option>
+                                <option value="in">Entrada ↙</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Salvar Lançamento</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Últimas Transações</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted);" id="mode-badge">Pessoa Física</span>
+                    </div>
+                    <div id="recent-transactions">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </div>
+
+                <div class="card ai-card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Munny AI Assistant</span>
+                        <span class="ai-badge" id="ai-insight-mode">INSIGHTS DE IA</span>
+                    </div>
+                    <p class="ai-text" id="ai-insight-text">
+                        Os lucros da sua empresa subiram 15% este mês. Excelente!
+                    </p>
+                </div>
+            </div>
+
+            <div class="tab-page" id="page-metas">
+                <div class="card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Minhas Metas Financeiras</span>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 14px;">
+                        Conclua metas para acumular XP, evoluir no Munny e desbloquear benefícios exclusivos.
+                    </p>
+
+                    <div id="goals-list">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Criar Nova Meta</span>
+                        <span style="font-size: 0.7rem; color: var(--accent-green);">+50 XP</span>
+                    </div>
+                    <form class="quick-form" onsubmit="createGoal(event)">
+                        <input type="text" id="new-goal-title" class="input-styled"
+                            placeholder="Nome da meta (ex: Compra de Equipamento)" required>
+                        <input type="number" id="new-goal-target" class="input-styled" placeholder="Valor Objetivo (R$)"
+                            step="1" required>
+                        <button type="submit" class="btn-primary">Criar Meta (+50 XP)</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="tab-page" id="page-recompensas">
+                <div class="gamification-card">
+                    <div class="gamification-header">
+                        <span class="level-badge">Pontos de Recompensa</span>
+                        <span class="xp-badge" id="points-display">150 Pts</span>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 6px;">
+                        Troque seus pontos acumulados por cupons de desconto em parceiros integrados!
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Marketplace de Parceiros</span>
+                    </div>
+                    <div id="rewards-list">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-page" id="page-perfil">
+                <div class="card">
+                    <div class="profile-box">
+                        <div class="profile-avatar">MU</div>
+                        <div class="profile-details">
+                            <span class="profile-name" id="profile-name">Usuário Munny</span>
+                            <span class="profile-email" id="profile-email">usuario@saldoup.com</span>
+                            <span class="profile-plan" id="profile-plan">Plano Premium (PF)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Configurações da Conta</span>
+                    </div>
+                    <div class="menu-list">
+                        <div class="menu-item">
+                            <span>Chaves PIX Conectadas</span>
+                            <span class="menu-val">1 Ativa ›</span>
+                        </div>
+                        <div class="menu-item">
+                            <span>Cartões e Bancos</span>
+                            <span class="menu-val">2 Vinculados ›</span>
+                        </div>
+                        <div class="menu-item">
+                            <span>Notificações e Gamificação</span>
+                            <span class="menu-val">Ativadas ›</span>
+                        </div>
+                        <div class="menu-item">
+                            <span>Segurança e Biometria</span>
+                            <span class="menu-val">Ativo (FaceID) ›</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card ai-card">
+                    <div class="card-title-bar">
+                        <span class="card-title">Conta Pessoa Jurídica (MEI / PME)</span>
+                    </div>
+                    <p class="ai-text" style="margin-bottom: 12px;">
+                        Migre para a conta PJ da SaldoUp e habilite relatórios de conciliação bancária e fluxo de caixa
+                        preditivo impulsionados por IA.
+                    </p>
+                    <button class="btn-primary" onclick="toggleMode('PJ')" style="font-size: 0.8rem; padding: 10px;">
+                        Conheça o Plano Corporativo PJ
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="navbar">
+            <div class="nav-item active" onclick="switchTab('painel', this)">
+                <span class="nav-icon">📊</span>
+                <span>Painel</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('metas', this)">
+                <span class="nav-icon">🎯</span>
+                <span>Metas</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('recompensas', this)">
+                <span class="nav-icon">🎁</span>
+                <span>Recompensas</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('perfil', this)">
+                <span class="nav-icon">👤</span>
+                <span>Perfil</span>
+            </div>
+        </div>
     </div>
 
-    <div class="app-content">
-        <div class="tab-page active" id="page-painel">
-            <div class="gamification-card">
-                <div class="level-info">
-                    <span>Nível 5 (Mestre Financeiro)</span>
-                    <span style="color: var(--accent-green);">450 / 600 XP</span>
-                </div>
-                <div class="xp-bar-bg">
-                    <div class="xp-bar-fill" style="width: 75%;"></div>
-                </div>
-                <p style="font-size: 0.75rem; color: var(--text-dim);">
-                    +50 XP a cada lançamento financeiro realizado.
-                </p>
-            </div>
-            <div class="card">
-                <div style="text-align: center;">
-                    <span style="font-size: 0.8rem; color: var(--text-dim);">Saldo Atual</span>
-                    <div class="balance-value">R$ 1.875,00</div>
-                </div>
-                <div class="inputs-outputs">
-                    <div class="io-box">
-                        <span>Entradas</span>
-                        <span class="io-val val-in">R$ 2.300,00</span>
-                    </div>
-                    <div class="io-box">
-                        <span>Saídas</span>
-                        <span class="io-val val-out">R$ 425,00</span>
-                    </div>
-                </div>
-            </div>
+    <div class="modal-overlay" id="deposit-modal">
+        <div class="modal-box">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">💰</div>
+            <div class="modal-title">Guardar na Meta</div>
+            <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent-green); margin-bottom: 12px;" id="deposit-modal-goal-title">Viagem de Fim de Ano</p>
 
-            <div class="card">
-                <div class="card-title">Novo Registro Rápido</div>
-                <div class="form-group">
-                    <div class="mock-input">Nome (ex: Supermercado, Salário...)</div>
-                    <div class="form-row">
-                        <div class="mock-input" style="flex: 2;">R$ 0,00</div>
-                        <div class="mock-input" style="flex: 1.5;">Saída ▾</div>
-                    </div>
-                    <div class="btn-mock">Salvar</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">
-                    <span>Insights de IA</span>
-                    <span style="color: var(--accent-teal); font-size: 0.7rem;">Plano Corp</span>
-                </div>
-                <p style="font-size: 0.8rem; color: var(--text-dim);">
-                    Os lucros da sua empresa subiram 15% este mês. Excelente!
-                </p>
-            </div>
+            <form onsubmit="confirmDeposit(event)">
+                <input type="hidden" id="deposit-goal-id">
+                <input type="number" id="deposit-amount" class="input-styled" placeholder="Valor a guardar (R$)" step="0.01" required style="margin-bottom: 14px; text-align: center; font-size: 1.1rem; font-weight: 700;">
+                <button type="submit" class="btn-primary" style="width: 100%;">Confirmar e Guardar (+30 XP)</button>
+            </form>
+            <button class="btn-secondary" onclick="closeModal('deposit-modal')" style="width: 100%; margin-top: 10px;">Cancelar</button>
         </div>
-
-        <div class="tab-page" id="page-metas">
-            <div class="card">
-                <div class="card-title">Minhas Metas Financeiras</div>
-                <p style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 15px;">
-                    Conclua metas para acumular pontos de experiência (XP) e evoluir de nível.
-                </p>
-
-                <div class="goal-item">
-                    <div class="goal-header">
-                        <span>Viagem de Fim de Ano</span>
-                        <span style="color: var(--accent-green);">R$ 1.200 / R$ 2.000</span>
-                    </div>
-                    <div class="goal-progress-bg">
-                        <div style="background: var(--accent-teal); height: 100%; width: 60%;"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-dim);">
-                        <span>Progresso: 60%</span>
-                        <span>Recompensa: +300 XP</span>
-                    </div>
-                </div>
-
-                <div class="goal-item">
-                    <div class="goal-header">
-                        <span>Reserva de Emergência</span>
-                        <span style="color: var(--accent-green);">R$ 800 / R$ 1.000</span>
-                    </div>
-                    <div class="goal-progress-bg">
-                        <div style="background: var(--accent-green); height: 100%; width: 80%;"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-dim);">
-                        <span>Progresso: 80%</span>
-                        <span>Recompensa: +200 XP</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">Criar Nova Meta</div>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <div class="mock-input">Ex: Comprar Notebook</div>
-                    <div class="mock-input">Valor Objetivo (R$)</div>
-                    <div class="btn-mock" style="margin-top: 5px;">Criar Meta (+50 XP)</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="tab-page" id="page-recompensas">
-            <div class="gamification-card">
-                <div class="level-info">
-                    <span>Pontos de Recompensa</span>
-                    <span style="color: var(--accent-green); font-size: 1.1rem; font-weight: bold;">150 Pts</span>
-                </div>
-                <p style="font-size: 0.75rem; color: var(--text-dim); text-align: justify;">
-                    Pontos ganhos por evolução de Nível (XP)! Troque por benefícios em parceiros.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="card-title">Marketplace de Parceiros</div>
-
-                <div class="reward-card-item">
-                    <div>
-                        <span class="reward-tag">ALIMENTAÇÃO</span>
-                        <div style="font-size: 0.85rem; font-weight: bold;">Cupom R$ 15 iFood</div>
-                        <div style="font-size: 0.7rem; color: var(--text-dim);">Custo: 100 Pts</div>
-                    </div>
-                    <div class="btn-claim-mock">Resgatar</div>
-                </div>
-
-                <div class="reward-card-item">
-                    <div>
-                        <span class="reward-tag">TRANSPORTE</span>
-                        <div style="font-size: 0.85rem; font-weight: bold;">Voucher 20% Uber</div>
-                        <div style="font-size: 0.7rem; color: var(--text-dim);">Custo: 200 Pts</div>
-                    </div>
-                    <div class="btn-claim-mock" style="opacity: 0.4;">Resgatar</div>
-                </div>
-
-                <div class="reward-card-item">
-                    <div>
-                        <span class="reward-tag" style="background: rgba(0, 230, 118, 0.2); color: var(--accent-green);">VAREJO</span>
-                        <div style="font-size: 0.85rem; font-weight: bold;">Desconto R$ 30 Amazon</div>
-                        <div style="font-size: 0.7rem; color: var(--text-dim);">Custo: 300 Pts</div>
-                    </div>
-                    <div class="btn-claim-mock" style="opacity: 0.4;">Resgatar</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="tab-page" id="page-perfil">
-            <!-- Header Perfil -->
-            <div class="card">
-                <div class="profile-header-box">
-                    <div class="avatar">MU</div>
-                    <div>
-                        <span style="font-size: 1rem; font-weight: bold; display: block;">Usuário Munny</span>
-                        <span style="font-size: 0.75rem; color: var(--text-dim); display: block;">usuario@gmail.com</span>
-                        <span style="font-size: 0.7rem; color: var(--accent-green); font-weight: bold; margin-top: 2px; display: block;">Plano Premium (PF)</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">Configurações da Conta</div>
-
-                <div class="profile-menu-item">
-                    <span>Chaves PIX Conectadas</span>
-                    <span style="color: var(--text-dim);">1 Ativa ›</span>
-                </div>
-
-                <div class="profile-menu-item">
-                    <span>Cartões e Bancos</span>
-                    <span style="color: var(--text-dim);">2 Vinculados ›</span>
-                </div>
-
-                <div class="profile-menu-item">
-                    <span>Notificações e Lembretes</span>
-                    <span style="color: var(--text-dim);">Ativados ›</span>
-                </div>
-
-                <div class="profile-menu-item">
-                    <span>Segurança e Privacidade</span>
-                    <span style="color: var(--text-dim);">Biometria ON ›</span>
-                </div>
-            </div>
-
-            <div class="card" style="border: 1px solid rgba(0, 176, 255, 0.3); background: linear-gradient(135deg, #0d1e2b 0%, #15222e 100%);">
-                <div class="card-title">
-                    <span>Conta Pessoa Jurídica</span>
-                </div>
-                <p style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 12px; text-align: justify;">
-                    Migre para a conta PJ e habilite relatórios de conciliação bancária e fluxo de caixa preditivo por IA.
-                </p>
-                <div class="btn-mock" style="background: var(--accent-teal); color: #000;">
-                    Faça parte do Plano Corporativo.
-                </div>
-            </div>
-        </div>
-
     </div>
 
-    <div class="navbar">
-        <div class="nav-item active" onclick="switchTab('painel', this)">Painel</div>
-        <div class="nav-item" onclick="switchTab('metas', this)">Metas</div>
-        <div class="nav-item" onclick="switchTab('recompensas', this)">Recompensas</div>
-        <div class="nav-item" onclick="switchTab('perfil', this)">Perfil</div>
+    <div class="modal-overlay" id="reward-modal">
+        <div class="modal-box">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">🎉</div>
+            <div class="modal-title">Recompensa Resgatada!</div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);" id="reward-modal-title">Cupom R$ 15 iFood</p>
+            <div class="coupon-code-box" id="reward-modal-code">MUNNY-IFOOD15</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 10px;">Apresente ou insira este código no app parceiro
+                para aplicar o desconto.</p>
+            <button class="btn-secondary" onclick="closeModal('reward-modal')">Fechar</button>
+        </div>
     </div>
-</div>
 
-<script>
-    function switchTab(tabName, el) {
-        document.querySelectorAll('.tab-page').forEach(page => page.classList.remove('active'));
-        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-        document.getElementById(`page-${tabName}`).classList.add('active');
-        el.classList.add('active');
-    }
-</script>
+    <div class="modal-overlay" id="levelup-modal">
+        <div class="modal-box">
+            <div style="font-size: 3rem; margin-bottom: 8px;">⚡</div>
+            <div class="modal-title" style="color: var(--accent-green);">VOCÊ SUBIU DE NÍVEL!</div>
+            <p style="font-size: 0.9rem; font-weight: 700; margin: 8px 0;">Nível <span id="new-level-num">6</span>
+                Alcançado!</p>
+            <p style="font-size: 0.78rem; color: var(--text-secondary);">Parabéns! Sua disciplina financeira gerou +100
+                Pontos de Recompensa!</p>
+            <button class="btn-primary" onclick="closeModal('levelup-modal')"
+                style="margin-top: 14px; width: 100%;">Continuar Evoluindo</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
 </body>
+
 </html>
