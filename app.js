@@ -12,7 +12,7 @@ const appState = {
     gamification: {
         level: 5,
         title: 'Mestre Financeiro',
-        xp: 450,
+        xp: 550,
         xpMax: 600,
         points: 150
     },
