@@ -172,38 +172,41 @@
                         <span class="card-title">Configurações da Conta</span>
                     </div>
                     <div class="menu-list">
-                        <div class="menu-item">
-                            <span>Chaves PIX Conectadas</span>
-                            <span class="menu-val">1 Ativa ›</span>
-                        </div>
-                        <div class="menu-item">
-                            <span>Cartões e Bancos</span>
-                            <span class="menu-val">2 Vinculados ›</span>
-                        </div>
-                        <div class="menu-item">
-                            <span>Notificações e Gamificação</span>
-                            <span class="menu-val">Ativadas ›</span>
-                        </div>
-                        <div class="menu-item">
-                            <span>Segurança e Biometria</span>
-                            <span class="menu-val">Ativo (FaceID) ›</span>
-                        </div>
+                    <div class="menu-item" onclick="showPlansModal()">
+                        <span>Meu Plano de Assinatura</span>
+                        <span class="menu-val" style="color: var(--accent-green); font-weight: bold;">Ver Planos ›</span>
                     </div>
-                </div>
-
-                <div class="card ai-card">
-                    <div class="card-title-bar">
-                        <span class="card-title">Conta Pessoa Jurídica (MEI / PME)</span>
+                    <div class="menu-item">
+                        <span>Chaves PIX Conectadas</span>
+                        <span class="menu-val">1 Ativa ›</span>
                     </div>
-                    <p class="ai-text" style="margin-bottom: 12px;">
-                        Migre para a conta PJ da SaldoUp e habilite relatórios de conciliação bancária e fluxo de caixa
-                        preditivo impulsionados por IA.
-                    </p>
-                    <button class="btn-primary" onclick="toggleMode('PJ')" style="font-size: 0.8rem; padding: 10px;">
-                        Conheça o Plano Corporativo PJ
-                    </button>
+                    <div class="menu-item">
+                        <span>Cartões e Bancos</span>
+                        <span class="menu-val">2 Vinculados ›</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>Notificações e Gamificação</span>
+                        <span class="menu-val">Ativadas ›</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>Segurança e Biometria</span>
+                        <span class="menu-val">Ativo (FaceID) ›</span>
+                    </div>
                 </div>
             </div>
+
+            <div class="card ai-card">
+                <div class="card-title-bar">
+                    <span class="card-title">Planos de Uso SaldoUp</span>
+                </div>
+                <p class="ai-text" style="margin-bottom: 12px;">
+                    Compare o <strong>Plano Básico</strong>, <strong>Premium (PF)</strong> e <strong>Corporativo (MEI/PJ)</strong> com Inteligência Artificial e Gamificação.
+                </p>
+                <button class="btn-primary" onclick="showPlansModal()" style="font-size: 0.82rem; padding: 11px;">
+                    Conheça Nossos Planos
+                </button>
+            </div>
+        </div>
 
         </div>
 
@@ -223,7 +226,35 @@
             <div class="nav-item" onclick="switchTab('perfil', this)">
                 <span class="nav-icon">👤</span>
                 <span>Perfil</span>
+        </div>
+    </div>
+
+    <!-- Modal: Planos de Uso (Quadro 2 & Quadro 6) -->
+    <div class="modal-overlay" id="plans-modal">
+        <div class="plans-modal-box">
+            <div class="plans-modal-header">
+                <div class="plans-modal-title">Planos & Funcionalidades</div>
+                <p class="plans-modal-desc">Escolha a melhor opção para seu perfil financeiro ou empresa.</p>
             </div>
+
+            <!-- Billing Cycle Toggle (Mensal / Anual) -->
+            <div class="billing-toggle-wrapper">
+                <div class="billing-toggle-box">
+                    <button class="btn-cycle active" id="btn-cycle-mensal" onclick="setBillingCycle('mensal')">Mensal</button>
+                    <button class="btn-cycle" id="btn-cycle-anual" onclick="setBillingCycle('anual')">
+                        Anual <span class="discount-tag">Até 30% OFF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de 3 Planos (Renderizado dinamicamente via app.js) -->
+            <div class="plans-grid" id="plans-grid-container">
+                <!-- Loaded dynamically from app.js -->
+            </div>
+
+            <button class="btn-secondary" onclick="closeModal('plans-modal')" style="width: 100%; margin-top: 8px;">
+                Fechar
+            </button>
         </div>
     </div>
 
